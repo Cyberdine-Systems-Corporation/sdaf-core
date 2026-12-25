@@ -4663,7 +4663,7 @@
 </blockquote>
 <h2 id="identidad">Identidad<a class="headerlink" href="#identidad" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Formato: <code>sdaf-stack-&lt;id&gt;@&lt;semver&gt;</code> (p. ej. <code>sdaf-stack-dotnet@0.3.0</code>).</li>
+<li>Formato: <code>sdaf-stack-&lt;id&gt;@&lt;semver&gt;</code> (p. ej. <code>sdaf-stack-dotnet@0.4.0</code>).</li>
 <li>El consumidor lo declara en <code>stack.packs</code> de <code>sdaf.config.yaml</code>, una referencia <code>id@version</code> por pack (p. ej. <code>["sdaf-stack-example@0.1.0"]</code>). <code>stack.pack</code>, con una sola referencia, es un alias obsoleto (ver <a href="#relación-con-stackpacks">Relación con <code>stack.packs</code></a>).</li>
 <li>El pack declara su propia identidad en el <a href="#manifiesto">manifiesto</a> <code>sdaf-pack.yaml</code>: su <code>id</code> es el nombre completo <code>sdaf-stack-&lt;id&gt;</code>, el mismo que se escribe en <code>stack.packs</code>.</li>
 <li><code>stack.packs: []</code> (o el alias <code>stack.pack: null</code>) = solo método; sin playbooks de lenguaje/UI del pack.</li>
@@ -4868,7 +4868,7 @@
 <h3 id="qué-no-existe-todavía">Qué no existe todavía<a class="headerlink" href="#qué-no-existe-todavía" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>[!WARNING]
-Siguen sin existir: el contraste de los <code>extension_ids</code> de un manifiesto con el catálogo de ids del core; un input de la action <code>validate-sdaf</code> para pasar manifiestos; y el manifiesto del pack de referencia (ARQ-4.7). El overlay y la sustitución explícita tienen declaración (<code>stack.overlay.replaces</code>) y la validación mínima de arriba; la materialización y la detección de la colisión entre un pack y el overlay existen en <a href="../../scripts/materialize.py"><code>scripts/materialize.py</code></a>, sin publicar hasta la línea <code>0.6.0</code> (<a href="../materializacion/">materializacion.md</a>).</p>
+Siguen sin existir: el contraste de los <code>extension_ids</code> de un manifiesto con el catálogo de ids del core; y un input de la action <code>validate-sdaf</code> para pasar manifiestos. El overlay y la sustitución explícita tienen declaración (<code>stack.overlay.replaces</code>) y la validación mínima de arriba; la materialización y la detección de la colisión entre un pack y el overlay existen en <a href="../../scripts/materialize.py"><code>scripts/materialize.py</code></a> desde la línea <code>0.6.0</code> (<a href="../materializacion/">materializacion.md</a>).</p>
 </blockquote>
 <h2 id="prohibido">Prohibido<a class="headerlink" href="#prohibido" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -4886,7 +4886,7 @@ El pack no puede saltar Gate 0 ni contradecir capítulos Approved de sdaf-core.<
 <h2 id="cumplimiento">Cumplimiento<a class="headerlink" href="#cumplimiento" title="Permanent link">&para;</a></h2>
 <p>Gate 0 y el router leen los packs declarados (<code>stack.packs</code>, o el alias obsoleto <code>stack.pack</code>). Si el pack no cumple este contrato, el consumidor debe corregir el pack o quitar la referencia.</p>
 <h2 id="pack-de-referencia">Pack de referencia<a class="headerlink" href="#pack-de-referencia" title="Permanent link">&para;</a></h2>
-<p>Pack de referencia: <a href="https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.3.0"><code>sdaf-stack-dotnet@0.3.0</code></a> (primera publicación: <a href="https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.1.0"><code>v0.1.0</code></a>).</p>
+<p>Pack de referencia: <a href="https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.4.0"><code>sdaf-stack-dotnet@0.4.0</code></a> (primera publicación: <a href="https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.1.0"><code>v0.1.0</code></a>).</p>
 <h2 id="relacionado">Relacionado<a class="headerlink" href="#relacionado" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
