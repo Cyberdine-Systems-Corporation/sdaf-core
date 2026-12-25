@@ -9,7 +9,7 @@ Usar desde un repo consumidor pinneado a un tag de sdaf-core que incluya esta ac
 - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
   with:
     python-version: "3.12"
-- uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@v0.5.3
+- uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@v0.6.0
   with:
     config-paths: sdaf.config.yaml
 ```
@@ -36,7 +36,7 @@ Los scripts se ejecutan desde el checkout de **esta** action (el árbol de sdaf-
 Con `check-adrs: "true"` la action ejecuta `scripts/check-adrs.py --consumer` sobre los ADRs del workspace. Es opt-in: con los inputs por defecto no se comprueban.
 
 ```yaml
-- uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@v0.5.3
+- uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@v0.6.0
   with:
     check-adrs: "true"
     adrs-legacy-up-to: "12"
@@ -65,7 +65,7 @@ Con `check-architecture: "true"` la action ejecuta `scripts/check-architecture.p
 
 Cómo activarlo y qué cubre: [Comprobar la coherencia de ADRs, unidades y specs](../../../docs/adopcion-y-upgrade.md#comprobar-la-coherencia-de-adrs-unidades-y-specs).
 
-Disponible desde `v0.6.0` (el tag se crea tras el merge de la línea).
+Disponible desde `v0.6.0`.
 
 ## Gate 0 (comprobaciones mecánicas)
 
@@ -75,7 +75,7 @@ Con `check-gate0: "true"` la action ejecuta `scripts/check-gate0.py` sobre el wo
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
   with:
     fetch-depth: 0 # necesario para deducir el PBI del diff
-- uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@v0.5.3
+- uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@v0.6.0
   with:
     check-gate0: "true"
     gate0-pbi: "PBI-PRD-001" # opcional: sin él, el PBI se deduce del diff
