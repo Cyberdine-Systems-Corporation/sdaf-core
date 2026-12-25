@@ -7,7 +7,7 @@ Norma operativa para autores de `sdaf-stack-<id>@<semver>`. Anclaje constitucion
 
 ## Identidad
 
-- Formato: `sdaf-stack-<id>@<semver>` (p. ej. `sdaf-stack-dotnet@0.3.0`).
+- Formato: `sdaf-stack-<id>@<semver>` (p. ej. `sdaf-stack-dotnet@0.4.0`).
 - El consumidor lo declara en `stack.packs` de `sdaf.config.yaml`, una referencia `id@version` por pack (p. ej. `["sdaf-stack-example@0.1.0"]`). `stack.pack`, con una sola referencia, es un alias obsoleto (ver [Relación con `stack.packs`](#relación-con-stackpacks)).
 - El pack declara su propia identidad en el [manifiesto](#manifiesto) `sdaf-pack.yaml`: su `id` es el nombre completo `sdaf-stack-<id>`, el mismo que se escribe en `stack.packs`.
 - `stack.packs: []` (o el alias `stack.pack: null`) = solo método; sin playbooks de lenguaje/UI del pack.
@@ -139,7 +139,7 @@ A efectos del validador, un id de extensión es cualquier id que no sea del núc
 ### Qué no existe todavía
 
 > [!WARNING]
-> Siguen sin existir: el contraste de los `extension_ids` de un manifiesto con el catálogo de ids del core; un input de la action `validate-sdaf` para pasar manifiestos; y el manifiesto del pack de referencia (ARQ-4.7). El overlay y la sustitución explícita tienen declaración (`stack.overlay.replaces`) y la validación mínima de arriba; la materialización y la detección de la colisión entre un pack y el overlay existen en [`scripts/materialize.py`](../scripts/materialize.py), sin publicar hasta la línea `0.6.0` ([materializacion.md](materializacion.md)).
+> Siguen sin existir: el contraste de los `extension_ids` de un manifiesto con el catálogo de ids del core; y un input de la action `validate-sdaf` para pasar manifiestos. El overlay y la sustitución explícita tienen declaración (`stack.overlay.replaces`) y la validación mínima de arriba; la materialización y la detección de la colisión entre un pack y el overlay existen en [`scripts/materialize.py`](../scripts/materialize.py) desde la línea `0.6.0` ([materializacion.md](materializacion.md)).
 
 ## Prohibido
 
@@ -161,7 +161,7 @@ Gate 0 y el router leen los packs declarados (`stack.packs`, o el alias obsoleto
 
 ## Pack de referencia
 
-Pack de referencia: [`sdaf-stack-dotnet@0.3.0`](https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.3.0) (primera publicación: [`v0.1.0`](https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.1.0)).
+Pack de referencia: [`sdaf-stack-dotnet@0.4.0`](https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.4.0) (primera publicación: [`v0.1.0`](https://github.com/Cyberdine-Systems-Corporation/sdaf-stack-dotnet/releases/tag/v0.1.0)).
 
 ## Relacionado
 
