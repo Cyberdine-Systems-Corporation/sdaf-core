@@ -2,7 +2,7 @@
 
 ## 0.6.0 — 2026-12-25T11:50+01:00
 
-Línea de constitución nueva y **opt-in** (`sdaf.version: "0.6.0"`): capas core, packs y overlay, y varias unidades de código ([ADR-007](../architecture/decisions/ADR-007-modelo-de-capas-y-precedencia.md) §3–§8). **No** rompe citas `H00`–`H14` ni configs `0.5.x`. El tag `v0.6.0` se crea tras el merge de la línea.
+Línea de constitución nueva y **opt-in** (`sdaf.version: "0.6.0"`): capas core, packs y overlay, y varias unidades de código ([ADR-007](../architecture/decisions/ADR-007-modelo-de-capas-y-precedencia.md) §3–§8). **No** rompe citas `H00`–`H14` ni configs `0.5.x`.
 
 - Capítulos: `H01` `0.4.0` (§3.3: capas y resolución por id) y apéndice B (glosario) `0.3.4`.
 - Config: `stack.packs` (`stack.pack` queda como alias obsoleto; declarar los dos es error), `stack.units` (unidades con nombre; no convive con `src_path` ni `tests_path`) y `stack.overlay.replaces` (sustitución explícita de ids de extensión; un id del núcleo es error).
