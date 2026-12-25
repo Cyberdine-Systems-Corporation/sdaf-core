@@ -58,7 +58,7 @@ Con `check-architecture: "true"` la action ejecuta `scripts/check-architecture.p
 ```
 
 - `FAIL`: una unidad de `stack.units` o de una spec que no figura en la línea base; un ADR listado en «Decisiones vigentes» (sección 6) que no existe o que está sustituido; una `sdaf.config.yaml` ilegible; un fichero que no es UTF-8.
-- `AVISO` (no cambia el resultado): un ADR vigente que falta en la sección 6; un ADR listado que no es vigente ni sustituido (Propuesto, Rechazado, Deprecado…); la sección ausente, o con `N/A` habiendo ADRs vigentes; una spec sin campo `Unidades`.
+- `AVISO` (no cambia el resultado): un ADR vigente que falta en la sección 6; un ADR listado que no es vigente ni sustituido (Propuesto, Rechazado, Deprecado…); la sección ausente, o con `N/A` habiendo ADRs vigentes; specs sin campo `Unidades` (una sola línea para todas, con su número y las tres primeras rutas).
 - «Vigente» es [ADR-006 §4](../../../architecture/decisions/ADR-006-ciclo-de-vida-de-adrs.md): estado Aceptado (o su equivalente heredado) y sin «Sustituido por», leído de los ficheros ADR, no del índice. No evalúa la fecha de `Caducidad`.
 - Se comprueban todas las specs bajo `specs/`; los placeholders de plantilla se ignoran. El atajo `src_path`/`tests_path` no tiene nombres de unidad y no hay nada que cotejar.
 - No comprueba nada, solo avisa y sale 0, si no hay línea base, si no está Approved (G0.6 de `check-gate0` ya lo exige) o si `sdaf.version` es anterior a `0.5.0`.

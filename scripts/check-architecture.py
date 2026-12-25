@@ -17,8 +17,8 @@ línea base en estado Approved hace las tres comprobaciones siguientes:
    tiene nombres: no hay nada que cotejar. Una config ilegible es FAIL.
 3. Unidades de las specs (`specs/**`): cada unidad citada en `Unidades` debe figurar en
    la línea base, si no, FAIL. Se ignoran las specs con ID de plantilla y los
-   placeholders del campo. Una spec sin campo `Unidades` es AVISO; un `.md` que no es
-   UTF-8 es FAIL.
+   placeholders del campo. Las specs sin campo `Unidades` dan un único AVISO con su
+   número y las tres primeras rutas; un `.md` que no es UTF-8 es FAIL.
 
 Cuando no se puede comprobar, avisa y sale 0 sin más (no duplica G0.6): línea base
 ausente o en un estado distinto de Approved, o `sdaf.version` anterior a 0.5.0. Una
@@ -51,6 +51,7 @@ BASELINE = "architecture/description.md"
 MIN_LINE = (0, 5, 0)  # la línea base y su coherencia son de la línea 0.5.0 (opt-in)
 APPROVED = "Approved"
 SECTION = "«Decisiones vigentes»"
+SHOWN_PATHS = 3  # rutas que cita el AVISO agrupado de specs sin `Unidades`
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)(?:\.(\d+))?")
 CONFIG_ERRORS = (yaml.YAMLError, OSError, UnicodeDecodeError, AttributeError, TypeError, ValueError)
 
@@ -192,9 +193,18 @@ def missing_unit(units: list[str]) -> str:
             "un ADR Aceptado y una versión nueva de la línea base (H14 §6)")
 
 
+def missing_units_warning(paths: list[str]) -> str:
+    """Una sola línea para todas las specs sin `Unidades`: recuento y primeras rutas."""
+    shown = ", ".join(paths[:SHOWN_PATHS])
+    rest = f" y {len(paths) - SHOWN_PATHS} más" if len(paths) > SHOWN_PATHS else ""
+    return (f"{len(paths)} spec(s) sin campo «Unidades»; no se pueden cotejar sus unidades con la línea base: "
+            f"{shown}{rest}")
+
+
 def check_specs(root: Path, rep: Report, units: list[str]) -> int:
     """Unidades que citan las specs frente a la línea base. Devuelve cuántas specs revisó."""
     reviewed = 0
+    without_units: list[str] = []
     mark = rep.mark()
     for spec in spec_units(root):
         if not spec.legible:
@@ -205,11 +215,13 @@ def check_specs(root: Path, rep: Report, units: list[str]) -> int:
         reviewed += 1
         label = f"{spec.path} ({spec.id})"
         if spec.units is None:
-            rep.warn(f"{label}: sin campo «Unidades»; no se pueden cotejar sus unidades con la línea base")
+            without_units.append(str(spec.path))
             continue
         for name in spec.units:
             if name not in units:
                 rep.fail(f"{label}: la unidad «{name}» {missing_unit(units)}")
+    if without_units:
+        rep.warn(missing_units_warning(without_units))
     if rep.clean_since(mark):
         rep.ok(f"specs: {reviewed} spec(s) con unidades de la línea base")
     return reviewed
