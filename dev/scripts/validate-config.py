@@ -369,22 +369,16 @@ def semantic_issues(
         }
         unmet = [i for i in extension_used if i not in provided]
         reason = "no aportados por ningún pack"
+    # Un contrato local cubre su id. Un enlace simbólico no cuenta: es material de
+    # otra capa, no un contrato del consumidor.
+    if consumer_root is not None:
+        contracts = {i: consumer_root / "agents" / f"{i}-agent.md" for i in unmet}
+        unmet = [i for i, path in contracts.items() if not path.is_file() or path.is_symlink()]
     if unmet:
-        extension_used = unmet
-        missing_contracts: list[str] = []
-        if consumer_root is not None:
-            for ext_id in extension_used:
-                contract = consumer_root / "agents" / f"{ext_id}-agent.md"
-                if not contract.is_file():
-                    missing_contracts.append(ext_id)
-        msg_ids = ", ".join(extension_used)
+        msg_ids = ", ".join(unmet)
         detail = f"I4: id(s) de extensión {reason}: {msg_ids}"
-        if consumer_root is not None and missing_contracts:
-            detail += (
-                " (sin contrato local: "
-                + ", ".join(missing_contracts)
-                + ")"
-            )
+        if consumer_root is not None:
+            detail += f" (sin contrato local: {msg_ids})"
         if strict_i4:
             errors.append(detail)
         else:
