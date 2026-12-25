@@ -4408,7 +4408,7 @@
 <li>No comprueba nada, solo avisa y sale 0, si no hay línea base, si no está Approved (G0.6 de <code>check-gate0</code> ya lo exige) o si <code>sdaf.version</code> es anterior a <code>0.5.0</code>.</li>
 </ul>
 <p>Cómo activarlo y qué cubre: <a href="../../../docs/adopcion-y-upgrade/#comprobar-la-coherencia-de-adrs-unidades-y-specs">Comprobar la coherencia de ADRs, unidades y specs</a>.</p>
-<p>Disponible desde la línea <code>0.6.0</code> (sin publicar): ningún tag publicado incluye este input todavía.</p>
+<p>Disponible desde <code>v0.6.0</code> (el tag se crea tras el merge de la línea).</p>
 <h2 id="gate-0-comprobaciones-mecánicas">Gate 0 (comprobaciones mecánicas)<a class="headerlink" href="#gate-0-comprobaciones-mecánicas" title="Permanent link">&para;</a></h2>
 <p>Con <code>check-gate0: "true"</code> la action ejecuta <code>scripts/check-gate0.py</code> sobre el workspace: comprobaciones <strong>mecánicas</strong> de G0.1, G0.2, G0.4, G0.5 y G0.6 del PBI en curso. Es opt-in y <strong>bloqueante</strong>: con algún <code>FAIL</code> el paso falla. G0.3 es juicio humano: sale siempre como <code>AVISO</code> y solo se verifica que los ADRs citados existan y estén Aceptados.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1</span><span class="w"> </span><span class="c1"># v7.0.1</span>

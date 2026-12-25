@@ -1277,6 +1277,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#060-2026-12-25t11500100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.0 — 2026-12-25T11:50+01:00
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#053-2026-10-25t18550100" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4523,6 +4534,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#060-2026-12-25t11500100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.0 — 2026-12-25T11:50+01:00
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#053-2026-10-25t18550100" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4763,6 +4785,24 @@
 
 
 <h1 id="changelog-handbook-sdaf-core">CHANGELOG — handbook sdaf-core<a class="headerlink" href="#changelog-handbook-sdaf-core" title="Permanent link">&para;</a></h1>
+<h2 id="060-2026-12-25t11500100">0.6.0 — 2026-12-25T11:50+01:00<a class="headerlink" href="#060-2026-12-25t11500100" title="Permanent link">&para;</a></h2>
+<p>Línea de constitución nueva y <strong>opt-in</strong> (<code>sdaf.version: "0.6.0"</code>): capas core, packs y overlay, y varias unidades de código (<a href="../../architecture/decisions/ADR-007-modelo-de-capas-y-precedencia/">ADR-007</a> §3–§8). <strong>No</strong> rompe citas <code>H00</code>–<code>H14</code> ni configs <code>0.5.x</code>. El tag <code>v0.6.0</code> se crea tras el merge de la línea.</p>
+<ul>
+<li>Capítulos: <code>H01</code> <code>0.4.0</code> (§3.3: capas y resolución por id) y apéndice B (glosario) <code>0.3.4</code>.</li>
+<li>Config: <code>stack.packs</code> (<code>stack.pack</code> queda como alias obsoleto; declarar los dos es error), <code>stack.units</code> (unidades con nombre; no convive con <code>src_path</code> ni <code>tests_path</code>) y <code>stack.overlay.replaces</code> (sustitución explícita de ids de extensión; un id del núcleo es error).</li>
+<li>Pack: manifiesto <code>sdaf-pack.yaml</code> con su schema <a href="../../sdaf-pack.schema.json"><code>sdaf-pack.schema.json</code></a>, plantilla <a href="../../templates/sdaf-pack.yaml"><code>templates/sdaf-pack.yaml</code></a>, <a href="../../scripts/validate-pack.py"><code>scripts/validate-pack.py</code></a> y <code>validate-config.py --pack-manifest</code> (rango <code>core</code>, colisiones e I4).</li>
+<li>Scripts: <a href="../../scripts/materialize.py"><code>materialize.py</code></a> (orden core, packs y overlay; registro <code>.sdaf-origin</code>) y <a href="../../scripts/check-architecture.py"><code>check-architecture.py</code></a> (coherencia entre línea base, ADRs, unidades y specs; input opt-in <code>check-architecture</code> de la action).</li>
+<li>Skills: <a href="../../skills/sdaf-bootstrap/SKILL/"><code>sdaf-bootstrap</code></a> <code>0.6.0</code>, <a href="../../skills/sdaf-gate0/SKILL/"><code>sdaf-gate0</code></a> <code>0.4.1</code> y <a href="../../skills/sdaf-upgrade/SKILL/"><code>sdaf-upgrade</code></a> <code>0.4.0</code>. Plantilla <code>AGENTS.md.template</code> <code>0.5.2</code>.</li>
+<li>Guías: <a href="../../docs/contrato-pack-stack/">contrato de pack</a>, <a href="../../docs/materializacion/">materialización</a>, <a href="../../docs/adopcion-y-upgrade/#migrar-de-05x-a-060">migrar de 0.5.x a 0.6.0</a> y los escenarios 09 y 10 de <a href="../../examples/"><code>examples/</code></a>.</li>
+<li>Worklogs: <a href="../worklogs/INIT-arquitectura/"><code>worklogs/INIT-arquitectura/</code></a>, de <code>Iteration-028</code> a <code>Iteration-040</code>.</li>
+</ul>
+<p>Al subir solo el pin, sin cambiar <code>sdaf.version</code>:</p>
+<ul>
+<li><code>validate-config.py</code> avisa de que <code>stack.pack</code> está obsoleto.</li>
+<li><code>check-worklog-presence.py</code> da <code>FAIL</code> si no puede leer las rutas de código de <code>sdaf.config.yaml</code>.</li>
+<li>I4: con <code>--consumer-root</code> (la action lo pasa siempre), un contrato local real <code>agents/&lt;id&gt;-agent.md</code> cubre su id.</li>
+</ul>
+<p>Migración: <a href="../../docs/adopcion-y-upgrade/#migrar-de-05x-a-060">guía de adopción</a>. El pack de referencia publica su versión con <code>sdaf-pack.yaml</code> (<code>0.4.0</code>) después del tag del core. Pin de árbol: <code>v0.6.0</code>. Quien siga en <code>v0.5.3</code> o anterior no está obligado a moverlo.</p>
 <h2 id="053-2026-10-25t18550100">0.5.3 — 2026-10-25T18:55+01:00<a class="headerlink" href="#053-2026-10-25t18550100" title="Permanent link">&para;</a></h2>
 <p>Parche de línea (<strong>no</strong> breaking de citas <code>H00</code>–<code>H14</code> ni de configs). Solo tooling y docs: dos opt-in nuevos de la action <code>validate-sdaf</code>, desactivados por defecto (con los valores por defecto la action no cambia). La publicación conjunta como parche viene del diseño de ARQ-6.3 («Acepto las proposiciones, adelante», 2026-10-23) y del de ARQ-6.1 («APlicalo», 2026-10-24), aceptados por el humano; el número 0.5.3 es la propuesta del plan y la hora exacta de esas decisiones no se registró.</p>
 <ul>

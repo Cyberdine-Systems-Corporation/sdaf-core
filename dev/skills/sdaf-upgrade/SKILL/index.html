@@ -4479,7 +4479,7 @@
 </tr>
 <tr>
 <td>Versión</td>
-<td>0.3.1</td>
+<td>0.4.0</td>
 </tr>
 <tr>
 <td>Estado</td>
@@ -4491,7 +4491,7 @@
 </tr>
 <tr>
 <td>Fecha</td>
-<td>2026-10-12T19:17+02:00</td>
+<td>2026-12-25T11:50+01:00</td>
 </tr>
 <tr>
 <td>Norma</td>
@@ -4501,7 +4501,7 @@
 </table>
 <h2 id="disparadores">Disparadores<a class="headerlink" href="#disparadores" title="Permanent link">&para;</a></h2>
 <ul>
-<li>“Upgrade sdaf-core”, “subir a 0.5.0”, “actualizar submodule del método”.</li>
+<li>“Upgrade sdaf-core”, “subir a 0.6.0”, “actualizar submodule del método”.</li>
 </ul>
 <h2 id="pasos">Pasos<a class="headerlink" href="#pasos" title="Permanent link">&para;</a></h2>
 <ol>
@@ -4511,21 +4511,24 @@
 <li>Si cambió <a href="../../../AGENTS.md.template"><code>AGENTS.md.template</code></a>, incorporar sus cambios a <code>AGENTS.md</code> conservando fusiones y activos del consumidor (regenerarlo entero solo si no está personalizado).</li>
 <li>Revisar citas <code>skill-id@version</code> en worklogs nuevos; remapear capítulos si el CHANGELOG indica breaking (tabla 0.1→0.2 en docs).</li>
 <li>Si el destino es la línea <code>0.5.0</code>: leer su sección en la <a href="../../../docs/adopcion-y-upgrade/">guía de adopción</a>; construir o revisar <code>architecture/description.md</code> desde los ADRs vigentes (<a href="../../../handbook/14-architecture-description/#9-migración-desde-un-consumidor-existente">H14 §9</a>) y pedir su aprobación humana (no aprobarla); regenerar <code>AGENTS.md</code> desde la plantilla <code>0.5.0</code>; adoptar los estados de ADR de <a href="../../../architecture/decisions/ADR-006-ciclo-de-vida-de-adrs/">ADR-006</a> y los PBIs con <a href="../../../templates/pbi/"><code>templates/pbi.md</code></a>.</li>
+<li>Si el destino es la línea <code>0.6.0</code>: seguir <a href="../../../docs/adopcion-y-upgrade/#migrar-de-05x-a-060">Migrar de 0.5.x a 0.6.0</a> (cada pack con <code>sdaf-pack.yaml</code>, <code>stack.packs</code> y validación con <code>--pack-manifest</code>). Si hay aportes materializados por otro medio, listar los destinos con <code>materialize.py --dry-run</code> y retirarlos solo cuando un humano confirme la lista.</li>
 <li><strong>No</strong> auto-migrar specs, knowledge ni handbook de producto del consumidor.</li>
-<li>Registrar <code>sdaf-upgrade@0.3.1</code> en worklog.</li>
+<li>Registrar <code>sdaf-upgrade@0.4.0</code> en worklog.</li>
 </ol>
 <h2 id="definition-of-done">Definition of Done<a class="headerlink" href="#definition-of-done" title="Permanent link">&para;</a></h2>
 <ul>
 <li>[ ] Pin y <code>sdaf.version</code> alineados.</li>
 <li>[ ] CHANGELOG revisado; breaking de citas aplicados si aplica.</li>
 <li>[ ] <code>AGENTS.md</code> coherente con plantilla y config.</li>
-<li>[ ] Si <code>sdaf.version</code> pasa a <code>0.5.0</code>: línea base Approved o G0.6 declarado como STOP.</li>
+<li>[ ] Si <code>sdaf.version</code> pasa a <code>0.5.0</code> o superior: línea base Approved o G0.6 declarado como STOP.</li>
+<li>[ ] Si <code>sdaf.version</code> pasa a <code>0.6.0</code>: la config valida con los manifiestos de sus packs y <code>materialize.py</code> termina sin <code>FAIL</code>.</li>
 <li>[ ] Worklog de upgrade cerrado.</li>
 </ul>
 <h2 id="restricciones">Restricciones<a class="headerlink" href="#restricciones" title="Permanent link">&para;</a></h2>
 <ul>
 <li>No aprobar norma ni specs.</li>
 <li>No aprobar la línea base.</li>
+<li>No eliminar aportes materializados sin que un humano confirme la lista.</li>
 <li>No reescribir historia git del consumidor sin orden humana.</li>
 </ul>
 <h2 id="relacionado">Relacionado<a class="headerlink" href="#relacionado" title="Permanent link">&para;</a></h2>
@@ -4561,6 +4564,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>0.4.0</td>
+<td>2026-12-25T11:50+01:00</td>
+<td>Salto a la línea <code>0.6.0</code>: manifiestos de pack, <code>stack.packs</code> y migración de aportes ya materializados con confirmación humana</td>
+</tr>
 <tr>
 <td>0.3.1</td>
 <td>2026-10-12T19:17+02:00</td>
