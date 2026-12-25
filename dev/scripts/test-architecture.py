@@ -356,8 +356,17 @@ def test_specs() -> bool:
     ok &= case("Specs: dos unidades inexistentes en dos specs", both(
         spec("SPEC-PRD-001", "Unidad Y"), spec("SPEC-ACC-001", "Unidad Z", folder="specs/acceptance")), 1,
         (f"FAIL {SPEC} (SPEC-PRD-001): la unidad «Unidad Y»", f"FAIL {SPEC_ACC} (SPEC-ACC-001): la unidad «Unidad Z»"))
-    ok &= case("Specs: sin campo Unidades (AVISO)", spec("SPEC-PRD-001", None), 0,
-               (f"AVISO {SPEC} (SPEC-PRD-001): sin campo «Unidades»", "2 spec(s) revisada(s)"), absent=("FAIL",))
+    missing = "sin campo «Unidades»; no se pueden cotejar sus unidades con la línea base"
+    ok &= case("Specs: sin campo Unidades (AVISO agrupado)", spec("SPEC-PRD-001", None), 0,
+               (f"AVISO 1 spec(s) {missing}: {SPEC}\n", "2 spec(s) revisada(s)"), absent=("FAIL", "OK specs"))
+    five = both(*(spec(f"SPEC-PRD-00{n}", None) for n in range(1, 6)))
+    first = ", ".join(f"specs/product/SPEC-PRD-00{n}.md" for n in range(1, 4))
+    ok &= case("Specs: varias sin Unidades dan una sola línea con recuento y tres rutas", five, 0,
+               (f"AVISO 5 spec(s) {missing}: {first} y 2 más\n", "6 spec(s) revisada(s)"),
+               absent=("FAIL", "SPEC-PRD-004", "SPEC-PRD-005", "OK specs"))
+    ok &= case("Specs: el FAIL por spec no cambia junto al AVISO agrupado", both(
+        spec("SPEC-PRD-001", None), spec("SPEC-ACC-001", "Unidad Z", folder="specs/acceptance")), 1,
+        (f"FAIL {SPEC_ACC} (SPEC-ACC-001): la unidad «Unidad Z»", f"AVISO 1 spec(s) {missing}: {SPEC}\n"))
     ok &= case("Specs: spec con ID de plantilla se ignora aunque cite una unidad mala",
                spec("SPEC-XXX-000", "Unidad Z"), 0, ("2 spec(s) revisada(s)",), absent=("FAIL", "AVISO"))
     ok &= case("Specs: spec con ID de plantilla y sin Unidades se ignora", spec("SPEC-XXX-000", None), 0,

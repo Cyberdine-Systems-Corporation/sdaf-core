@@ -4402,7 +4402,7 @@
 </code></pre></div>
 <ul>
 <li><code>FAIL</code>: una unidad de <code>stack.units</code> o de una spec que no figura en la línea base; un ADR listado en «Decisiones vigentes» (sección 6) que no existe o que está sustituido; una <code>sdaf.config.yaml</code> ilegible; un fichero que no es UTF-8.</li>
-<li><code>AVISO</code> (no cambia el resultado): un ADR vigente que falta en la sección 6; un ADR listado que no es vigente ni sustituido (Propuesto, Rechazado, Deprecado…); la sección ausente, o con <code>N/A</code> habiendo ADRs vigentes; una spec sin campo <code>Unidades</code>.</li>
+<li><code>AVISO</code> (no cambia el resultado): un ADR vigente que falta en la sección 6; un ADR listado que no es vigente ni sustituido (Propuesto, Rechazado, Deprecado…); la sección ausente, o con <code>N/A</code> habiendo ADRs vigentes; specs sin campo <code>Unidades</code> (una sola línea para todas, con su número y las tres primeras rutas).</li>
 <li>«Vigente» es <a href="../../../architecture/decisions/ADR-006-ciclo-de-vida-de-adrs/">ADR-006 §4</a>: estado Aceptado (o su equivalente heredado) y sin «Sustituido por», leído de los ficheros ADR, no del índice. No evalúa la fecha de <code>Caducidad</code>.</li>
 <li>Se comprueban todas las specs bajo <code>specs/</code>; los placeholders de plantilla se ignoran. El atajo <code>src_path</code>/<code>tests_path</code> no tiene nombres de unidad y no hay nada que cotejar.</li>
 <li>No comprueba nada, solo avisa y sale 0, si no hay línea base, si no está Approved (G0.6 de <code>check-gate0</code> ya lo exige) o si <code>sdaf.version</code> es anterior a <code>0.5.0</code>.</li>
