@@ -448,6 +448,58 @@ def casos_manifiestos(tmp: Path) -> None:
     caso("0.6.0 sin packs declarados no avisa", cfg(uno.replace("  packs:\n    - sdaf-stack-example@0.1.0\n", "  packs: []\n").replace("frontend", "domain"), "0.6.0"), [], 0, ausentes=(aviso,))
 
 
+def casos_contratos_locales(tmp: Path) -> None:
+    """I4 con --consumer-root: un contrato real en agents/ cubre su id de extensión."""
+    base = (DATA / "config-packs-uno.yaml").read_text(encoding="utf-8")
+    sin_packs = base.replace("  packs:\n    - sdaf-stack-example@0.1.0\n", "  packs: []\n")
+    dos_ids = sin_packs.replace("    - frontend\n", "    - frontend\n    - infrastructure\n")
+    n = 0
+
+    def raiz(*ids: str) -> Path:
+        nonlocal n
+        n += 1
+        ruta = tmp / f"consumidor-{n}"
+        (ruta / "agents").mkdir(parents=True)
+        for ext_id in ids:
+            (ruta / "agents" / f"{ext_id}-agent.md").write_text("# Contrato\n", encoding="utf-8")
+        return ruta
+
+    def caso(nombre, contenido, consumidor, exit_esperado, *motivos, ausentes=(), extra=()) -> None:
+        nonlocal n
+        n += 1
+        ruta = tmp / f"config-{n}.yaml"
+        ruta.write_text(contenido, encoding="utf-8")
+        args = [*extra, "--consumer-root", str(consumidor), str(ruta)]
+        check(nombre, args, exit_esperado, *motivos, ausentes=ausentes)
+
+    estricto = ["--strict-i4"]
+    caso("contrato local cubre el id sin packs", sin_packs, raiz("frontend"), 0, ausentes=("I4", "WARN"), extra=estricto)
+    caso("sin contrato local sigue fallando", sin_packs, raiz(), 1,
+         "I4: id(s) de extensión sin packs: frontend (sin contrato local: frontend)", extra=estricto)
+    caso("solo se nombra el id sin contrato", dos_ids, raiz("frontend"), 1,
+         "I4: id(s) de extensión sin packs: infrastructure (sin contrato local: infrastructure)", extra=estricto)
+    caso("sin contrato local y sin --strict-i4 sigue avisando", sin_packs, raiz(), 0, "WARN",
+         "sin packs: frontend (sin contrato local: frontend)")
+    check(
+        "contrato local cubre el id que ningún manifiesto aporta",
+        [*estricto, "--consumer-root", str(raiz("frontend")), "--pack-manifest", str(DATA / "pack-valido.yaml"),
+         str(DATA / "config-packs-uno.yaml")],
+        0,
+        ausentes=("I4",),
+    )
+
+    enlazado = raiz()
+    destino = enlazado / "contrato.md"
+    destino.write_text("# Contrato\n", encoding="utf-8")
+    try:
+        (enlazado / "agents" / "frontend-agent.md").symlink_to(destino)
+    except OSError:
+        print("SKIP un enlace simbólico no cuenta como contrato local: enlaces simbólicos no disponibles")
+    else:
+        caso("un enlace simbólico no cuenta como contrato local", sin_packs, enlazado, 1,
+             "sin contrato local: frontend", extra=estricto)
+
+
 def casos_satisfies() -> None:
     """S9: tabla de `satisfies` con límites inclusivos y exclusivos y sintaxis inválida."""
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -602,6 +654,8 @@ def main() -> int:
         casos_unidades(Path(tmpdir))
     with tempfile.TemporaryDirectory(prefix="sdaf manifiestos ") as tmpdir:
         casos_manifiestos(Path(tmpdir))
+    with tempfile.TemporaryDirectory(prefix="sdaf contratos ") as tmpdir:
+        casos_contratos_locales(Path(tmpdir))
     casos_satisfies()
     regresion_examples()
     print(f"fallos: {len(FALLOS)}")

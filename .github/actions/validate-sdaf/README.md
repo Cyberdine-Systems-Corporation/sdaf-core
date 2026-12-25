@@ -22,7 +22,7 @@ Disponible desde `v0.4.0`. Un consumidor pinneado a `v0.2.1` o `v0.3.3` no la re
 |-------|---------|-----|
 | `config-paths` | `sdaf.config.yaml` | Rutas YAML a validar (separadas por espacio). No asume `examples/` del core. |
 | `check-worklog` | `true` | Exige un fichero bajo `worklogs/` si el diff toca código de producto. |
-| `strict-i4` | `false` | Si `true`, I4 (ids de extensión sin `stack.pack`) es error. |
+| `strict-i4` | `false` | Si `true`, I4 (ids de extensión sin pack ni contrato local `agents/<id>-agent.md`) es error. |
 | `check-adrs` | `false` | Si `true`, comprueba los ADRs del consumidor con `check-adrs.py --consumer`. |
 | `adrs-legacy-up-to` | `0` | Número del último ADR heredado (anterior a la adopción); `0` = ninguno. Solo se usa con `check-adrs`. |
 | `check-architecture` | `false` | Si `true`, ejecuta `check-architecture.py`: coherencia entre la línea base, los ADRs, `stack.units` y las specs. Bloqueante: un `FAIL` falla el paso. |
