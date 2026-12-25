@@ -7,7 +7,7 @@
 # Sin pack: stack.packs vacío; con units no hace falta declarar src_path ni tests_path.
 
 sdaf:
-  version: "0.5.0"
+  version: "0.6.0"
 
 project:
   name: MiProyecto

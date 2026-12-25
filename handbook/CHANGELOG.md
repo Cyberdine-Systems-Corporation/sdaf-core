@@ -1,5 +1,25 @@
 # CHANGELOG — handbook sdaf-core
 
+## 0.6.0 — 2026-12-25T11:50+01:00
+
+Línea de constitución nueva y **opt-in** (`sdaf.version: "0.6.0"`): capas core, packs y overlay, y varias unidades de código ([ADR-007](../architecture/decisions/ADR-007-modelo-de-capas-y-precedencia.md) §3–§8). **No** rompe citas `H00`–`H14` ni configs `0.5.x`. El tag `v0.6.0` se crea tras el merge de la línea.
+
+- Capítulos: `H01` `0.4.0` (§3.3: capas y resolución por id) y apéndice B (glosario) `0.3.4`.
+- Config: `stack.packs` (`stack.pack` queda como alias obsoleto; declarar los dos es error), `stack.units` (unidades con nombre; no convive con `src_path` ni `tests_path`) y `stack.overlay.replaces` (sustitución explícita de ids de extensión; un id del núcleo es error).
+- Pack: manifiesto `sdaf-pack.yaml` con su schema [`sdaf-pack.schema.json`](../sdaf-pack.schema.json), plantilla [`templates/sdaf-pack.yaml`](../templates/sdaf-pack.yaml), [`scripts/validate-pack.py`](../scripts/validate-pack.py) y `validate-config.py --pack-manifest` (rango `core`, colisiones e I4).
+- Scripts: [`materialize.py`](../scripts/materialize.py) (orden core, packs y overlay; registro `.sdaf-origin`) y [`check-architecture.py`](../scripts/check-architecture.py) (coherencia entre línea base, ADRs, unidades y specs; input opt-in `check-architecture` de la action).
+- Skills: [`sdaf-bootstrap`](../skills/sdaf-bootstrap/SKILL.md) `0.6.0`, [`sdaf-gate0`](../skills/sdaf-gate0/SKILL.md) `0.4.1` y [`sdaf-upgrade`](../skills/sdaf-upgrade/SKILL.md) `0.4.0`. Plantilla `AGENTS.md.template` `0.5.2`.
+- Guías: [contrato de pack](../docs/contrato-pack-stack.md), [materialización](../docs/materializacion.md), [migrar de 0.5.x a 0.6.0](../docs/adopcion-y-upgrade.md#migrar-de-05x-a-060) y los escenarios 09 y 10 de [`examples/`](../examples/README.md).
+- Worklogs: [`worklogs/INIT-arquitectura/`](../worklogs/INIT-arquitectura/), de `Iteration-028` a `Iteration-040`.
+
+Al subir solo el pin, sin cambiar `sdaf.version`:
+
+- `validate-config.py` avisa de que `stack.pack` está obsoleto.
+- `check-worklog-presence.py` da `FAIL` si no puede leer las rutas de código de `sdaf.config.yaml`.
+- I4: con `--consumer-root` (la action lo pasa siempre), un contrato local real `agents/<id>-agent.md` cubre su id.
+
+Migración: [guía de adopción](../docs/adopcion-y-upgrade.md#migrar-de-05x-a-060). El pack de referencia publica su versión con `sdaf-pack.yaml` (`0.4.0`) después del tag del core. Pin de árbol: `v0.6.0`. Quien siga en `v0.5.3` o anterior no está obligado a moverlo.
+
 ## 0.5.3 — 2026-10-25T18:55+01:00
 
 Parche de línea (**no** breaking de citas `H00`–`H14` ni de configs). Solo tooling y docs: dos opt-in nuevos de la action `validate-sdaf`, desactivados por defecto (con los valores por defecto la action no cambia). La publicación conjunta como parche viene del diseño de ARQ-6.3 («Acepto las proposiciones, adelante», 2026-10-23) y del de ARQ-6.1 («APlicalo», 2026-10-24), aceptados por el humano; el número 0.5.3 es la propuesta del plan y la hora exacta de esas decisiones no se registró.

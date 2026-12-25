@@ -65,7 +65,7 @@ Con `check-architecture: "true"` la action ejecuta `scripts/check-architecture.p
 
 Cómo activarlo y qué cubre: [Comprobar la coherencia de ADRs, unidades y specs](../../../docs/adopcion-y-upgrade.md#comprobar-la-coherencia-de-adrs-unidades-y-specs).
 
-Disponible desde la línea `0.6.0` (sin publicar): ningún tag publicado incluye este input todavía.
+Disponible desde `v0.6.0` (el tag se crea tras el merge de la línea).
 
 ## Gate 0 (comprobaciones mecánicas)
 

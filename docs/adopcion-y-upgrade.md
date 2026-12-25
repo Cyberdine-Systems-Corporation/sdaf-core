@@ -12,11 +12,11 @@
 | Concepto | Uso |
 |----------|-----|
 | Tag Git `vX.Y.Z` | Pin del **árbol** sdaf-core. Tags publicados: `v0.1.0`, `v0.2.0`, `v0.2.1`, `v0.3.2`, `v0.3.3`, `v0.4.0`, `v0.4.1`, `v0.4.2`, `v0.4.3`, `v0.5.0`, `v0.5.1`, `v0.5.2`, `v0.5.3`. **No** existen `v0.3.0` ni `v0.3.1`. |
-| `sdaf.version` en `sdaf.config.yaml` | Línea de **constitución** (semver **mayor.menor**). Con pin `v0.5.0`, `v0.5.1`, `v0.5.2` o `v0.5.3`, `"0.5.0"`; con pin `v0.4.x`, `"0.4.0"`; con pin `v0.3.3`, `"0.3.0"`. No es un tag. |
-| Capítulos / skills | Alineados a la misma línea (`0.2.x`, `0.3.x`, `0.4.x` o `0.5.x` según pin) |
+| `sdaf.version` en `sdaf.config.yaml` | Línea de **constitución** (semver **mayor.menor**). Con pin `v0.6.0` (se crea tras el merge de la línea), `"0.6.0"`; con pin `v0.5.0`, `v0.5.1`, `v0.5.2` o `v0.5.3`, `"0.5.0"`; con pin `v0.4.x`, `"0.4.0"`; con pin `v0.3.3`, `"0.3.0"`. No es un tag. |
+| Capítulos / skills | Alineados a la misma línea (`0.2.x`, `0.3.x`, `0.4.x`, `0.5.x` o `0.6.x` según pin) |
 
 > [!TIP]
-> El pin recomendado del árbol es `v0.5.3`. `sdaf.version` nombra la línea (`"0.5.0"`, `"0.4.0"` o `"0.3.0"`), no un tag: `v0.3.0` no existe. Quien se quede en `v0.5.2`, `v0.5.1`, `v0.5.0`, `v0.4.3`, `v0.3.3` o `v0.2.1` no está obligado.
+> El pin recomendado del árbol es `v0.5.3`. `sdaf.version` nombra la línea (`"0.6.0"`, `"0.5.0"`, `"0.4.0"` o `"0.3.0"`), no un tag: `v0.3.0` no existe. Quien se quede en `v0.5.2`, `v0.5.1`, `v0.5.0`, `v0.4.3`, `v0.3.3` o `v0.2.1` no está obligado.
 
 Subir de `0.1.x` a `0.2.0` es un upgrade consciente (breaking de citas de handbook).
 
@@ -41,7 +41,7 @@ git submodule add -b main <url-sdaf-core> .sdaf
 cd .sdaf && git checkout v0.5.3
 ```
 
-2. Copiar un escenario de [`examples/`](../examples/README.md) a `sdaf.config.yaml` en la raíz del consumidor (`sdaf.version` nombra la línea de constitución: `"0.5.0"` con pin `v0.5.0`, `v0.5.1`, `v0.5.2` o `v0.5.3`, `"0.4.0"` con pin `v0.4.x`, `"0.3.0"` con pin `v0.3.3`).
+2. Copiar un escenario de [`examples/`](../examples/README.md) a `sdaf.config.yaml` en la raíz del consumidor (`sdaf.version` nombra la línea de constitución: `"0.6.0"` con pin `v0.6.0`, `"0.5.0"` con pin `v0.5.0`, `v0.5.1`, `v0.5.2` o `v0.5.3`, `"0.4.0"` con pin `v0.4.x`, `"0.3.0"` con pin `v0.3.3`).
 3. Ejecutar la skill [`sdaf-bootstrap`](../skills/sdaf-bootstrap/SKILL.md) (o seguir sus pasos a mano).
 4. Materializar `AGENTS.md` desde [`AGENTS.md.template`](../AGENTS.md.template).
 5. Opcional: validar `sdaf.config.yaml` con la composite action [`.github/actions/validate-sdaf`](../.github/actions/validate-sdaf/README.md) (disponible desde `v0.4.0`).
@@ -61,7 +61,7 @@ Aplica cuando el repo ya tiene código previo a la adopción y no puede cumplir 
 Precondiciones:
 
 - `sdaf-bootstrap` ejecutado: existen `sdaf.config.yaml` y el árbol.
-- El repo adopta la línea `0.5.0` (opt-in): la línea base y G0.6 son de esa línea ([sección 0.5.0](#050-opt-in)).
+- El repo adopta la línea `0.5.0` (opt-in) o una posterior: la línea base y G0.6 nacen en `0.5.0` ([sección 0.5.0](#050-opt-in)).
 - Hay un humano que aceptará los ADRs y aprobará la línea base. Los agentes los dejan en Propuesto o Draft.
 
 Ejecutar [`sdaf-adopt-existing`](../skills/sdaf-adopt-existing/SKILL.md). Sus pasos (los cinco de ADR-008 §6 más el cierre en Gate 0):
@@ -80,7 +80,7 @@ La caducidad la fija el humano. Caducada sin prórroga humana, la excepción dej
 Limitaciones de las comprobaciones actuales:
 
 - El modo consumidor de [`scripts/check-adrs.py`](../scripts/check-adrs.py) cubre los ADRs de un consumidor con formato anterior: véase [Validar los ADRs del consumidor](#validar-los-adrs-del-consumidor).
-- `check-worklog-presence.py` mira las rutas de código de la config: con `stack.units` (línea 0.6.0, sin publicar) cubre las rutas de todas las unidades; sin ellas, `stack.src_path` y `stack.tests_path`. El código heredado fuera de esas rutas sigue sin quedar cubierto por esa comprobación.
+- `check-worklog-presence.py` mira las rutas de código de la config: con `stack.units` (línea 0.6.0; su tag se crea tras el merge) cubre las rutas de todas las unidades; sin ellas, `stack.src_path` y `stack.tests_path`. El código heredado fuera de esas rutas sigue sin quedar cubierto por esa comprobación.
 
 ### Validar los ADRs del consumidor
 
@@ -114,7 +114,7 @@ Limitaciones:
 
 ### Comprobar la coherencia de ADRs, unidades y specs
 
-Opt-in, disponible desde la línea `0.6.0` (sin publicar: ningún tag publicado la incluye todavía). [`scripts/check-architecture.py`](../scripts/check-architecture.py) comprueba, en un repo con línea base Approved, que esta no se contradice con los ADRs, con las unidades de `stack.units` ni con las specs.
+Opt-in, disponible desde la línea `0.6.0` (su tag se crea tras el merge de la línea). [`scripts/check-architecture.py`](../scripts/check-architecture.py) comprueba, en un repo con línea base Approved, que esta no se contradice con los ADRs, con las unidades de `stack.units` ni con las specs.
 
 - En local, desde el checkout del core: `python scripts/check-architecture.py --root <repo-del-consumidor>`.
 - Con la [action](../.github/actions/validate-sdaf/README.md): input `check-architecture: "true"`, junto a `check-adrs` si se usa. Es bloqueante: un `FAIL` falla el paso.
@@ -160,7 +160,7 @@ Si `stack.pack` ≠ `null`, cumplir [`contrato-pack-stack.md`](contrato-pack-sta
 
 ### Materialización en el consumidor
 
-Preferir **symlinks relativos** (Git mode `120000`) de las skills, los agentes y los prompts del core y de los packs hacia la raíz del consumidor. El core publica el script que lo hace, [`scripts/materialize.py`](../scripts/materialize.py), y su contrato y guía de uso están en [`materializacion.md`](materializacion.md): orden core → packs → overlay, ruta normada de los aportes, registro `.sdaf-origin`, detección de colisiones y `--dry-run`. Ningún tag publicado lo incluye todavía: llega con la línea 0.6.0 (ver [Fuera de 0.5.x](#fuera-de-05x)); quien ya materializó por otro medio sigue [Migrar de 0.5.x a 0.6.0](#migrar-de-05x-a-060). `AGENTS.md` y las reglas de editor no los materializa ese script: los materializa [`sdaf-bootstrap`](../skills/sdaf-bootstrap/SKILL.md).
+Preferir **symlinks relativos** (Git mode `120000`) de las skills, los agentes y los prompts del core y de los packs hacia la raíz del consumidor. El core publica el script que lo hace, [`scripts/materialize.py`](../scripts/materialize.py), y su contrato y guía de uso están en [`materializacion.md`](materializacion.md): orden core → packs → overlay, ruta normada de los aportes, registro `.sdaf-origin`, detección de colisiones y `--dry-run`. Llega con la línea 0.6.0, cuyo tag se crea tras el merge; quien ya materializó por otro medio sigue [Migrar de 0.5.x a 0.6.0](#migrar-de-05x-a-060). `AGENTS.md` y las reglas de editor no los materializa ese script: los materializa [`sdaf-bootstrap`](../skills/sdaf-bootstrap/SKILL.md).
 
 Copia literal solo como fallback documentado: el script la usa si el sistema no permite enlaces simbólicos y registra su origen en `.sdaf-origin`.
 
@@ -309,7 +309,7 @@ No rompe citas. `sdaf.version` sigue en `"0.5.0"`.
 
 ## Migrar de 0.5.x a 0.6.0
 
-La línea `0.6.0` es opt-in y **sin publicar**: ningún tag publicado la incluye todavía. Estos pasos valen cuando exista el tag y, antes, para ensayar la migración contra el árbol de `main` del core. Quien se quede en `0.5.x` no está obligado.
+La línea `0.6.0` es opt-in y su tag `v0.6.0` se crea tras el merge de la línea. Hasta entonces, estos pasos sirven para ensayar la migración contra el árbol de `main` del core. Quien se quede en `0.5.x` no está obligado.
 
 ### Qué cambia para un consumidor
 
@@ -414,13 +414,13 @@ El mismo procedimiento, resumido, está en [Migrar aportes ya materializados](ma
 - **Espejos de editor.** `materialize.py` no crea ni actualiza los espejos de editor (reglas y skills que el editor lee de su propia ruta, como `.cursor/rules/` y `.cursor/skills/`). Quien los use debe mantenerlos aparte, incluidas las skills que `0.6.0` aporta y el consumidor no tenía: nadie las espeja por él.
 - **`check-gate0` es opt-in** y exige PBIs con la plantilla de `0.5.x` ([`templates/pbi.md`](../templates/pbi.md)). `--pbi ID` busca el ID en la tabla `Campo | Valor` de la cabecera: un PBI anterior a la plantilla no se encuentra por ID y, pasado por ruta, da `FAIL` en G0.4 hasta que tenga la cabecera completa ([Comprobar Gate 0 en el PR](#comprobar-gate-0-en-el-pr)).
 
-## Fuera de 0.5.x
+## Fuera de 0.6.x
 
 Sin implementar en esta línea:
 
 - Métricas de sprint / capacidad humana detallada (producto)
 - Glosario de dominio (pertenece al producto)
-- Publicación del script de materialización: [`scripts/materialize.py`](../scripts/materialize.py) ya existe en el árbol, pero no se publica hasta la línea 0.6.0
+- Registrar en `.sdaf-origin` un enlace ya materializado por otro medio: hoy se elimina y se vuelve a materializar ([Migrar aportes ya materializados](materializacion.md#migrar-aportes-ya-materializados))
 
 `project.language` distinto de `es` ya no está pendiente: lo registra [ADR-009](../architecture/decisions/ADR-009-idioma-de-artefactos.md) y otro idioma exige un ADR sustituto.
 
